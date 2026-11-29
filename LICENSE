@@ -1,0 +1,27 @@
+LICENSE
+=======
+
+Scope: this license applies ONLY to the original educational content
+of this repository — course text, explanations, exercises, and
+written material authored by Oscar Cabrera Rojas. It does NOT apply
+to the LaTeX configuration bundle (see config/LICENSE, MIT) nor to
+third-party resources (see NOTICE).
+
+Copyright (c) 2026 Oscar Cabrera Rojas
+
+This work is licensed under the Creative Commons
+Attribution-NonCommercial-ShareAlike 4.0 International License.
+
+To view a copy of this license, visit:
+http://creativecommons.org/licenses/by-nc-sa/4.0/
+
+or send a letter to Creative Commons, PO Box 1866, Mountain View,
+CA 94042, USA.
+
+Summary (non-normative, see the full legal code at the URL above for
+binding terms):
+- You may share and adapt this material.
+- You must give appropriate credit to the author.
+- You may not use it for commercial purposes.
+- If you remix or build upon it, you must distribute your
+  contributions under the same license.
