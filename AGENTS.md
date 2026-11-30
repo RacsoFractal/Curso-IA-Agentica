@@ -11,7 +11,7 @@ Todos los commits deben seguir [Conventional Commits v1.0.0](https://www.convent
   (`feat`, `fix`, `docs`, `refactor`, `test`, `chore`, ...).
 - Asunto ≤ 72 caracteres, en imperativo, sin punto final, en español.
 - El cuerpo (opcional) explica el *porqué*, no el *qué* — el diff ya muestra el qué. También en español.
-- Ejemplo real de este repo: `refactor(ejemplos): nombra las carpetas con los títulos del temario`.
+- Ejemplo del formato del asunto (rama `feat/ejemplos`): `refactor(ejemplos): nombra las carpetas con los títulos del temario`.
 
 ## Pull requests
 
@@ -35,9 +35,12 @@ Todos los commits deben seguir [Conventional Commits v1.0.0](https://www.convent
 
 ## Layout del repo
 
-Estructura actual. **Obligatorio: si un cambio altera esta estructura
-(crear, mover o borrar carpetas como `media/`, `code/`, `prompts/`, `docs/` o
-`slides/`), actualizar esta sección en el mismo commit.**
+Estructura acordada del repo. Las carpetas de material se crean vacías (con su
+`.gitkeep`) a medida que se materializa el material de cada unidad: si una
+familia o una carpeta de unidad no existe todavía, créala antes de agregar
+contenido. **Obligatorio: si un cambio altera esta estructura (crear, mover o
+borrar carpetas de familia o de unidad), actualizar esta sección en el mismo
+PR.**
 
 La raíz declara la **familia del material** y cada familia se subdivide en una
 carpeta por **unidad del temario** del curso:
@@ -89,9 +92,10 @@ Convenciones del layout:
 
 - Cinco familias en la raíz: `media/`, `code/`, `prompts/`, `docs/` y `slides/`.
   No se crean familias nuevas sin acordarlo antes en un PR.
-- Cada familia contiene exactamente las 8 carpetas de unidad de la tabla
-  anterior. El nombre es el prefijo numérico de la unidad más un slug corto
-  de su título: minúsculas, sin acentos y con guiones bajos.
+- Cada familia contiene las 8 carpetas de unidad de la tabla anterior, y solo
+  esas: no se crean carpetas de unidad fuera de la tabla. El nombre es el
+  prefijo numérico de la unidad más un slug corto de su título: minúsculas, sin
+  acentos y con guiones bajos.
 - Los directorios vacíos llevan `.gitkeep` para que git los trackee. Hasta que
   haya material, la carpeta vacía **es** el placeholder: no hace falta un
   archivo que lo diga.
@@ -126,7 +130,8 @@ del PR. Ejemplos válidos según el tipo de cambio:
 Verificación mínima antes de abrir el PR:
 
 1. `bash -n doc-to-slides-pipeline/bin/pipeline` si se tocó el CLI.
-2. `./doc-to-slides-pipeline/bin/pipeline stages` responde.
+2. `./doc-to-slides-pipeline/bin/pipeline stages` responde (si se tocó la
+   pipeline, o como comprobación de salud del repo).
 3. Layout descrito arriba = estructura real
-   (`find . -type d -not -path './.git/*'`).
+   (`find . -type d -not -path './.git*'`).
 4. Nada de secrets, `.env` ni archivos generados (ver `.gitignore`).
