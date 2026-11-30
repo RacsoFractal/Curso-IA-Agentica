@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# pipeline — CLI ingenua: documento -> presentación didáctica
+# PLACEHOLDER: las etapas se implementarán el día de mañana.
+set -euo pipefail
+
+usage() {
+  cat <<'EOF'
+Usage: pipeline <command> [options]
+
+Commands:
+  run <documento>   Ejecuta la pipeline completa sobre un documento
+  stages            Lista las etapas de la pipeline
+  help              Muestra esta ayuda
+
+Etapas previstas:
+  1. extract    - extraer estructura y contenido del documento
+  2. outline    - generar esquema de la presentación
+  3. style      - aplicar paleta de colores y estilo artístico
+  4. render     - emitir la presentación didáctica
+EOF
+}
+
+cmd="${1:-help}"
+case "$cmd" in
+  run)
+    printf '[placeholder] pipeline run: aún no implementada (entrada: %s)\n' "${2:-<documento>}" >&2
+    exit 1
+    ;;
+  stages)
+    printf '%s\n' extract outline style render
+    ;;
+  help|-h|--help)
+    usage
+    ;;
+  *)
+    echo "Comando desconocido: $cmd" >&2
+    usage >&2
+    exit 2
+    ;;
+esac
