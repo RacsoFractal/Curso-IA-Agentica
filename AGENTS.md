@@ -11,7 +11,7 @@ Todos los commits deben seguir [Conventional Commits v1.0.0](https://www.convent
   (`feat`, `fix`, `docs`, `refactor`, `test`, `chore`, ...).
 - Asunto ≤ 72 caracteres, en imperativo, sin punto final, en español.
 - El cuerpo (opcional) explica el *porqué*, no el *qué* — el diff ya muestra el qué. También en español.
-- Ejemplo real de este repo: `feat(ejemplos): añadir carpetas por tema con prompts y código`.
+- Ejemplo real de este repo: `refactor(ejemplos): nombra las carpetas con los títulos del temario`.
 
 ## Pull requests
 
@@ -36,8 +36,11 @@ Todos los commits deben seguir [Conventional Commits v1.0.0](https://www.convent
 ## Layout del repo
 
 Estructura actual. **Obligatorio: si un cambio altera esta estructura
-(crear, mover o borrar carpetas como `docs/` o `material/`), actualizar
-esta sección en el mismo commit.**
+(crear, mover o borrar carpetas como `media/`, `code/`, `prompts/`, `docs/` o
+`slides/`), actualizar esta sección en el mismo commit.**
+
+La raíz declara la **familia del material** y cada familia se subdivide en una
+carpeta por **unidad del temario** del curso:
 
 ```
 Curso-IA-Agentica/
@@ -45,47 +48,67 @@ Curso-IA-Agentica/
 ├── README.md
 ├── LICENSE
 ├── .gitignore
-├── prompt-engineering/
-│   ├── prompts/                   # prompts del tema
-│   └── codigo/                    # código de ejemplo del tema
-├── tokenization/
-│   ├── prompts/
-│   └── codigo/
-├── ai-coding/
-│   ├── prompts/
-│   └── codigo/
-├── ai-harnesses/
-│   ├── prompts/
-│   └── codigo/
-├── persistent-memory/
-│   ├── prompts/
-│   └── codigo/
-├── agentic-architecture/
-│   ├── prompts/
-│   └── codigo/
-└── doc-to-slides-pipeline/
-    ├── bin/pipeline              # CLI: documento → presentación didáctica
-    ├── skills/                   # skills de la pipeline
-    ├── hooks/                    # hooks/SOP para Pi, Opencode, Claude, etc.
-    └── docs/                     # documentación del agente de la pipeline
+├── media/                         # material audiovisual (imágenes, video)
+│   ├── 01_fundamentos_de_ia/      # una carpeta por unidad del temario
+│   ├── 02_impacto_riesgo_y_etica/
+│   ├── 03_ingenieria_del_prompt/
+│   ├── 04_tokenizacion/
+│   ├── 05_desarrollo_y_verificacion/
+│   ├── 06_harness/
+│   ├── 07_documentos_de_contexto/
+│   └── 08_arquitectura_agentica/
+├── code/                          # código ejecutable de ejemplo
+│                                   # (las mismas 8 carpetas de unidad)
+├── prompts/                       # prompts del curso
+│                                   # (las mismas 8 carpetas de unidad)
+├── docs/                          # documentos de apoyo
+│                                   # (las mismas 8 carpetas de unidad)
+├── slides/                        # diapositivas generadas
+│                                   # (las mismas 8 carpetas de unidad)
+└── doc-to-slides-pipeline/        # CLI: documento → presentación didáctica
+    ├── bin/pipeline
+    ├── skills/                    # skills de la pipeline
+    ├── hooks/                     # hooks/SOP para Pi, Opencode, Claude, etc.
+    └── docs/                      # documentación del agente de la pipeline
 ```
+
+Carpetas de unidad (el número es el de la unidad en el temario):
+
+| # | Título de la unidad | Carpeta |
+|---|---|---|
+| 01 | Fundamentos de la inteligencia artificial | `01_fundamentos_de_ia` |
+| 02 | Impacto, riesgo e implicaciones éticas relacionadas al uso de IA | `02_impacto_riesgo_y_etica` |
+| 03 | Ingeniería del prompt | `03_ingenieria_del_prompt` |
+| 04 | Tokenización, ventana de contexto y sesiones | `04_tokenizacion` |
+| 05 | Desarrollo y verificación de código con IA | `05_desarrollo_y_verificacion` |
+| 06 | Harness agéntico y ejecución en el sistema operativo | `06_harness` |
+| 07 | Documentos de contexto en el sistema de archivos | `07_documentos_de_contexto` |
+| 08 | Arquitectura agéntica y sistemas multiagente | `08_arquitectura_agentica` |
 
 Convenciones del layout:
 
-- Un folder por tema de curso, con `prompts/` y `codigo/` dentro.
-- Los directorios vacíos llevan `.gitkeep` para que git los trackee.
+- Cinco familias en la raíz: `media/`, `code/`, `prompts/`, `docs/` y `slides/`.
+  No se crean familias nuevas sin acordarlo antes en un PR.
+- Cada familia contiene exactamente las 8 carpetas de unidad de la tabla
+  anterior. El nombre es el prefijo numérico de la unidad más un slug corto
+  de su título: minúsculas, sin acentos y con guiones bajos.
+- Los directorios vacíos llevan `.gitkeep` para que git los trackee. Hasta que
+  haya material, la carpeta vacía **es** el placeholder: no hace falta un
+  archivo que lo diga.
 - `doc-to-slides-pipeline/` es autónomo: su documentación interna vive en
   `doc-to-slides-pipeline/docs/AGENTS.md` (placeholder por ahora); este
   archivo manda para el repo completo.
-- `material/`, `docs/` u otras secciones nuevas se agregan al árbol de arriba
-  al crearlas, nunca "deja pasar" una rama con layout desactualizado.
+- El material de una unidad se reparte por familia, no por unidad: por ejemplo,
+  el código de la unidad 04 va en `code/04_tokenizacion/` y sus slides en
+  `slides/04_tokenizacion/`.
 
 ## Convenciones adicionales
 
 - Idioma: español para commits, PRs y documentación.
 - Branches: `tipo/corto-descripción` en kebab-case (`feat/ejemplos`).
 - Contenido placeholder: marcarlo explícitamente con
-  `PLACEHOLDER` / "pendiente" para que nadie asuma que está implementado.
+  `PLACEHOLDER` / "pendiente" para que nadie asuma que está implementado. Las
+  carpetas de material vacías son la excepción: su emptiness ya es la señal.
 
 ## Evidencia de testing
 
@@ -104,5 +127,6 @@ Verificación mínima antes de abrir el PR:
 
 1. `bash -n doc-to-slides-pipeline/bin/pipeline` si se tocó el CLI.
 2. `./doc-to-slides-pipeline/bin/pipeline stages` responde.
-3. Layout descrito arriba = estructura real (`find . -type d`).
+3. Layout descrito arriba = estructura real
+   (`find . -type d -not -path './.git/*'`).
 4. Nada de secrets, `.env` ni archivos generados (ver `.gitignore`).
