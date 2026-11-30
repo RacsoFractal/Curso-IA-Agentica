@@ -27,7 +27,8 @@ Todos los commits deben seguir [Conventional Commits v1.0.0](https://www.convent
   <motivación y problema que resuelve>
 
   ## Testing
-  <qué se corrió para verificar, o por qué no aplica>
+  <evidencia de que se verificó: resultado de slides, muestra de ejecución
+  de agentes, salida de notebook/CLI, etc.>
   ```
 
 - Un PR = un concern. No mezclar cambios independientes en el mismo PR.
@@ -86,25 +87,22 @@ Convenciones del layout:
 - Contenido placeholder: marcarlo explícitamente con
   `PLACEHOLDER` / "pendiente" para que nadie asuma que está implementado.
 
-## Verificación antes de abrir un PR
+## Evidencia de testing
 
-No hay suite de tests todavía (repo mayormente documental + stubs).
-Como mínimo:
+La suite de tests **no es obligatoria**. Lo que sí se exige es evidencia
+de que la verificación se realizó, adjuntada en la sección **Testing**
+del PR. Ejemplos válidos según el tipo de cambio:
+
+- Pipeline: resultado o captura de las slides que se generaron.
+- Agentes (Opencode, Pi, Claude, etc.): muestra de la ejecución
+  (transcripción, log o screenshot).
+- Notebooks: salida de las celdas tras ejecutar el notebook.
+- CLI: salida de los comandos corridos
+  (p. ej. `./doc-to-slides-pipeline/bin/pipeline stages`).
+
+Verificación mínima antes de abrir el PR:
 
 1. `bash -n doc-to-slides-pipeline/bin/pipeline` si se tocó el CLI.
 2. `./doc-to-slides-pipeline/bin/pipeline stages` responde.
 3. Layout descrito arriba = estructura real (`find . -type d`).
 4. Nada de secrets, `.env` ni archivos generados (ver `.gitignore`).
-
-Cuando existan tests/lint, documentar aquí los comandos exactos
-(`npm test`, `make check`, etc.) y correrlos antes del PR.
-
-## Mejoras pendientes (sugerencias)
-
-- Agregar sección de comandos de verificación cuando existan
-  (tests, lint, build).
-- Definir política de merge (squash por defecto) cuando el repo tenga
-  historia suficiente.
-- Vincular issues (`Fixes #N`) cuando se trabaje con issues de GitHub.
-- En el futuro, hooks de CI que validen convención de commits
-  (p. ej. `commitlint`).
