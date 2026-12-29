@@ -1,0 +1,17 @@
+%\usepackage{tikz}
+%\usepackage{pgffor} 
+
+\newcommand{\lstmark}[1]{%
+    \tikz[baseline=(N.base)]{
+        \node[
+            circle,
+            draw        = none,
+            fill        = warningRed,
+            text        = white,
+            inner sep   = 1pt,
+            minimum size = 11pt,
+            line width  = 0.5pt,
+            font        = \small\bfseries\sffamily
+        ] (N) {#1};
+    }%
+}

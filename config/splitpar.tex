@@ -1,0 +1,12 @@
+%\usepackage{paracol}
+%\usepackage{xparse}
+
+\newcommand{\splitpar}[2]{%
+  \begin{paracol}{2}
+    \setlength{\columnseprule}{0.4pt}% thickness of the vertical rule
+    #1
+    \switchcolumn
+    #2
+  \end{paracol}%
+  \bigskip%
+}

@@ -35,40 +35,38 @@ Todos los commits deben seguir [Conventional Commits v1.0.0](https://www.convent
 
 ## Layout del repo
 
-Estructura acordada del repo. Las carpetas de material se crean vacías (con su
-`.gitkeep`) a medida que se materializa el material de cada unidad: si una
-familia o una carpeta de unidad no existe todavía, créala antes de agregar
-contenido. **Obligatorio: si un cambio altera esta estructura (crear, mover o
-borrar carpetas de familia o de unidad), actualizar esta sección en el mismo
-PR.**
-
-La raíz declara la **familia del material** y cada familia se subdivide en una
-carpeta por **unidad del temario** del curso:
+La raíz organiza el material por familia. `docs/` se divide en secciones
+documentales; `media/`, `code/`, `prompts/` y `slides/` conservan las carpetas
+por unidad del temario. **Obligatorio: si un cambio crea, mueve o borra una
+carpeta de familia, sección o unidad, actualizar esta sección en el mismo PR.**
 
 ```
 Curso-IA-Agentica/
 ├── AGENTS.md                      # este archivo
+├── AUDIT.md
 ├── README.md
 ├── LICENSE
+├── NOTICE
 ├── .gitignore
-├── media/                         # material audiovisual (imágenes, video)
-│   ├── 01_fundamentos_de_ia/      # una carpeta por unidad del temario
-│   ├── 02_impacto_riesgo_y_etica/
-│   ├── 03_ingenieria_del_prompt/
-│   ├── 04_tokenizacion/
-│   ├── 05_desarrollo_y_verificacion/
-│   ├── 06_harness/
-│   ├── 07_documentos_de_contexto/
-│   └── 08_arquitectura_agentica/
-├── code/                          # código ejecutable de ejemplo
-│                                   # (las mismas 8 carpetas de unidad)
-├── prompts/                       # prompts del curso
-│                                   # (las mismas 8 carpetas de unidad)
-├── docs/                          # documentos de apoyo
-│                                   # (las mismas 8 carpetas de unidad)
-├── slides/                        # diapositivas generadas
-│                                   # (las mismas 8 carpetas de unidad)
-└── doc-to-slides-pipeline/        # CLI: documento → presentación didáctica
+├── Makefile                       # compilación de las fuentes LaTeX
+├── bibliography/
+│   └── main.bib
+├── config/                        # configuración LaTeX (MIT; config/LICENSE)
+├── docs/
+│   ├── info_curso/                # fuentes .tex de información del curso
+│   └── material_apoyo/            # fuentes .tex de apoyo y libro agregador
+├── media/                         # las 8 carpetas de unidad, más:
+│   ├── logos/
+│   └── example-figure.jpg
+├── code/                          # las 8 carpetas de unidad, más:
+│   └── ejemplo-estilos-listing.c
+├── prompts/                       # las 8 carpetas de unidad
+├── slides/                        # las 8 carpetas de unidad
+├── build/                         # compilación intermedia (ignorado)
+├── products/                      # PDFs por sección (ignorado)
+├── reports/                       # informes de hooks (ignorado)
+├── local                          # selector opcional de hook (ignorado)
+└── doc-to-slides-pipeline/         # CLI autónomo: documento → presentación
     ├── bin/pipeline
     ├── skills/                    # skills de la pipeline
     ├── hooks/                     # hooks/SOP para Pi, Opencode, Claude, etc.
@@ -92,13 +90,17 @@ Convenciones del layout:
 
 - Cinco familias en la raíz: `media/`, `code/`, `prompts/`, `docs/` y `slides/`.
   No se crean familias nuevas sin acordarlo antes en un PR.
-- Cada familia contiene las 8 carpetas de unidad de la tabla anterior, y solo
-  esas: no se crean carpetas de unidad fuera de la tabla. El nombre es el
+- Las fuentes LaTeX se guardan como archivos `.tex` directamente en
+  `docs/info_curso/` o `docs/material_apoyo/`, sin subcarpetas. `docs/` no
+  contiene carpetas de unidad.
+- `media/`, `code/`, `prompts/` y `slides/` contienen las 8 carpetas de unidad
+  de la tabla anterior y no se crean unidades fuera de ella. El nombre es el
   prefijo numérico de la unidad más un slug corto de su título: minúsculas, sin
-  acentos y con guiones bajos.
-- Los directorios vacíos llevan `.gitkeep` para que git los trackee. Hasta que
-  haya material, la carpeta vacía **es** el placeholder: no hace falta un
-  archivo que lo diga.
+  acentos y con guiones bajos. Los recursos compartidos de `code/` y `media/`
+  señalados en el árbol no pertenecen a una unidad.
+- Las carpetas de unidad vacías llevan `.gitkeep` para que git las trackee.
+  Hasta que haya material, la carpeta vacía **es** el placeholder: no hace
+  falta un archivo que lo diga.
 - `doc-to-slides-pipeline/` es autónomo: su documentación interna vive en
   `doc-to-slides-pipeline/docs/AGENTS.md` (placeholder por ahora); este
   archivo manda para el repo completo.

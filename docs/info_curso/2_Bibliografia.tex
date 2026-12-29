@@ -1,0 +1,56 @@
+\documentclass[docs/material_apoyo/material-completo]{subfiles}
+
+\input{config/preamble}
+\graphicspath{{media/logos/}{media/}}
+\setlist[enumerate,1]{label=\textbf{\arabic*.}, font=\bfseries}
+
+\begin{document}
+\newcommand{\topicname}{Bibliografía}
+
+\infocursolayout
+
+\ifSubfilesClassLoaded{%
+% --- Standalone ---
+}{%
+% --- Book ---
+\newpage
+\renewcommand{\thesubsection}{\arabic{subsection}.\hspace{-10pt}}
+\addcontentsline{toc}{section}{\topicname}
+}
+
+\large
+
+\begin{center}
+    {\Huge \topicname - Inteligencia artificial agéntica } \\[5mm]
+    \textcolor{darkgray}{\Large Facultad de Ingeniería UNAM} \\[1cm]
+\end{center}
+
+La base de conocimientos sobre la que se cimienta este curso se construyó sobre algunos sitios oficiales de \textbf{documentación} selectos, cuya consulta por parte del alumno resulta conveniente a lo largo del curso. Esto persigue dos objetivos principales. El primero es satisfacer al alumno que desee \textbf{consultar} la especificación en su forma más rigurosa, a fin de profundizar en los temas estudiados. El segundo es ofrecer enfoques \textbf{alternativos} sobre los mismos conceptos, pues es razonable reconocer que ninguna metodología de enseñanza resulta igualmente efectiva para todas las personas. Consultar distintas explicaciones y enfoques puede facilitar la comprensión de los conocimientos que se pretende adquirir y ayudar a superar posibles dificultades durante el proceso de aprendizaje.\\
+
+\noindent El primer libro, \textit{El Lenguaje de Programación C}, de Brian W. Kernighan y Dennis M. Ritchie\cite{dennisritchie} constituye la referencia histórica y técnica más relevante para el estudio del lenguaje C. Fue escrito por el propio \textbf{creador} del lenguaje, Dennis Ritchie. La obra ofrece una exposición valiosa de los principios del diseño, la filosofía y las características fundamentales que dieron origen a C. Si bien el lenguaje ha evolucionado desde la publicación de este libro mediante numerosas revisiones del estándar, gran parte de los conceptos, mecanismos y prácticas presentes en él continúan siendo vigentes. Por ello, esta obra resulta especialmente útil para comprender el lenguaje desde sus fundamentos y desde la visión de sus autores originales.
+
+No es casualidad que K\&R\cite{dennisritchie} haya sido considerado popularmente como \textit{la referencia definitiva} o \textit{\textbf{la biblia del lenguaje C}} durante décadas, pues conserva una utilidad notable como material de referencia para la sintaxis y los mecanismos fundamentales del lenguaje. Su enfoque directo y orientado en la práctica permite emplearlo tanto como material de estudio como fuente de consulta puntual durante el desarrollo de programas, siendo una herramienta adecuada para resolver dudas específicas y reforzar los conceptos abordados durante este curso.\\
+
+\noindent La \textbf{documentación} es un término ampliamente utilizado dentro del sector tecnológico y del desarrollo de software usado para describir el conjunto de recursos técnicos destinados a especificar, explicar y registrar el funcionamiento de una tecnología. Se puede presentar de diversas formas: manuales, especificaciones, referencias de lenguaje, guías de uso o descripciones de interfaces de programación. Su consulta resulta fundamental, ya que estos recursos constituyen la fuente \textbf{primaria} de información sobre el comportamiento, las capacidades y las limitaciones de las herramientas con las que trabaja un programador.
+
+La capacidad de consultar documentación técnica constituye una de las competencias más importantes para cualquier desarrollador. Ningún profesional memoriza la totalidad de las características, funciones, bibliotecas o particularidades de las tecnologías con las que trabaja; en su lugar, aprende a localizar, \textbf{interpretar} y utilizar información proveniente de fuentes confiables.
+
+Por esta razón es que dentro de la bibliografía recomendada se inlcuye la documentación de \href{https://cppreference.com/c/language}{cppreference}\cite{cppreference}, una referencia técnica mantenida por la comunidad que organiza y presenta de forma accesible la información contenida en los estándares modernos del lenguaje C, complementándola con explicaciones, notas y ejemplos práctico.\\
+
+\noindent Finalmente, se incluye en la bibliografía \textit{C Primer Plus}, de Stephen Prata\cite{cprimerplus}, una de las obras de carácter \textbf{didáctico} más reconocidas para el aprendizaje del lenguaje C. A diferencia de otras referencias orientadas principalmente a la especificación formal o a la consulta técnica puntual, este texto adopta un enfoque progresivo que introduce los conceptos del lenguaje de manera \textbf{gradual}, acompañándolos de explicaciones detalladas, ejemplos desarrollados paso a paso y ejercicios de aplicación.
+
+Esta obra responde a la necesidad de ofrecer al alumno una fuente complementaria enfocada en el proceso de aprendizaje. La amplitud de los temas tratados y la profundidad con la que son desarrollados convierten a esta obra en una referencia adecuada tanto para reforzar los contenidos abordados durante el curso, como para profundizar en aquellos aspectos que el alumno desee explorar con mayor detalle.
+
+\ifSubfilesClassLoaded{%
+% --- Standalone ---
+\nocite{*}
+\renewcommand{\refname}{Bibliografía}
+\bibliographystyle{ieeetr}
+\bibliography{bibliography/main}
+}{%
+% --- Book ---
+}
+
+\infocursolayoutend
+
+\end{document}

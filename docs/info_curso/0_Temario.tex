@@ -1,0 +1,154 @@
+\documentclass[docs/material_apoyo/material-completo]{subfiles}
+
+\input{config/preamble}
+\graphicspath{{media/logos/}{media/}}
+
+\begin{document}
+\newcommand{\topicname}{Temario}
+
+\infocursolayout
+
+\ifSubfilesClassLoaded{%
+% --- Standalone ---
+}{%
+% --- Book ---
+\newpage
+\renewcommand{\thesubsection}{\arabic{subsection}.\hspace{-10pt}}
+\addcontentsline{toc}{section}{\topicname}
+}
+
+\large
+
+\begin{center}
+  {\Huge \topicname - Inteligencia artificial agéntica } \\[5mm]
+    \textcolor{darkgray}{\Large Facultad de Ingeniería UNAM} \\[1cm]
+\end{center}
+
+\begin{flushright}
+\begin{tabular}{@{}r@{ }l@{}}
+    \textbf{Modalidad:} & Híbrida. \\
+    \textbf{Duración:}  & 20 horas. \\
+    \textbf{Horario:} & 9:00 a 13:00 hrs. \\
+\end{tabular}
+\end{flushright}
+
+\noindent \textbf{Introducción:} La evolución de la inteligencia artificial ha transitado de modelos de lenguaje pasivos a sistemas agénticos capaces de interactuar directamente con el entorno, gestionar su propia memoria y ejecutar herramientas. Este curso brinda una perspectiva técnica e integral sobre la IA agéntica, abordando desde la mecánica de procesamiento y la ingeniería del \textit{prompt}, hasta la implementación de arquitecturas multiagente, manteniendo un enfoque crítico frente a los riesgos éticos, la seguridad y la calidad estructural del \textit{software} generado. \\
+
+\noindent \textbf{Objetivo:} Al finalizar este curso, el alumno habrá comprendido la terminología y conceptos relevantes para diseñar, orquestar y gestionar sistemas de inteligencia artificial agéntica. Podrá integrarse en el flujo de trabajo en el desarrollo de \textit{software} al ritmo que el mercado actual exige, y habrá desarrollado el criterio técnico necesario para delegar tareas a modelos de lenguaje de forma segura, estructurada, eficiente y ética.\\
+
+\noindent \textbf{Perfil de ingreso:} El curso está dirigido a desarrolladores, ingenieros y profesionales de la tecnología interesados en construir e integrar agentes de inteligencia artificial en su flujo de trabajo. Se requiere contar con:
+\begin{itemize}[noitemsep, topsep=3pt]
+    \item Experiencia en programación y diseño de algoritmos.
+    \item Manejo sólido de la terminal.
+    \item Conocimiento del uso de sistema de control de versiones (deseable).
+    \item Nociones sobre el uso de sistema operativo Linux (deseable).
+\end{itemize}
+
+\vspace{5pt}
+\noindent \textbf{Perfil de egreso:} Al concluir el curso, el alumno será capaz de: 
+\begin{itemize}[noitemsep, topsep=3pt]
+    \item Comprender la infraestructura y ciclo de procesamiento de los modelos de lenguaje.
+    \item Evaluar y mitigar los riesgos e implicaciones técnicas asociadas a la automatización.
+    \item Maximizar eficacia y reducir alucinaciones y sesgos en las respuestas recibidas por modelos de IA.
+    \item Gestionar eficientemente la ventana de contexto, el almacenamiento en caché y la economía del \textit{token}.
+    \item Auditar y validar código fuente generado por IA.
+    \item Implementar un \textit{harness} agéntico funcional y centrado en el objetivo del usuario.
+    \item Diseñar y desplegar arquitecturas multiagente utilizando el patrón orquestador-subagente y la ingeniería de bucles.
+\end{itemize}
+
+\vspace{5pt}
+\noindent \textbf{Materiales y metodologías:} Para el cumplimiento de los objetivos del curso, se hará uso de:
+\begin{itemize}[noitemsep, topsep=3pt]
+    \item Documentos de apoyo para el acompañamiento teórico de los temas.
+    \item Diapositivas de exposición durante las sesiones síncronas.
+    \item Explicaciones en vivo de los conceptos teóricos.
+    \item Ejercicios guiados durante las sesiones síncronas.
+    \item Ejercicios de tarea prácticos.
+    \item Proyecto integrador.
+\end{itemize}
+
+\vspace{5pt}
+\noindent \textbf{Contenidos:}
+
+\begin{temario}
+    \item \textbf{Fundamentos de la inteligencia artificial}
+        \begin{temario}
+            \item Contexto histórico y evolución.
+            \item Panorama actual del mercado.
+            \item Funcionamiento de un modelo de lenguaje en alto nivel.
+            \item Infraestructura y costo de cómputo. 
+            \item Distinciones terminológicas del ámbito.
+        \end{temario}
+
+    \item \textbf{Impacto, riesgo e implicaciones éticas relacionadas al uso de IA}
+        \begin{temario}
+            \item Productividad, retrabajo y patrones de uso compulsivo.
+            \item Calidad de código generado, deuda técnica y el sesgo de automatización.
+            \item Aprendizaje frente al patrón de delegación.
+            \item Optimización de métricas frente al incumplimiento de la petición.
+            \item Brechas de seguridad.
+            \item Implicaciones éticas, legales y laborales.
+        \end{temario}
+
+    \item \textbf{Ingeniería del \textit{prompt}}
+        \begin{temario}
+            \item Entornos de trabajo e interfaces enriquecidas en aplicación.
+            \item Ciclo de procesamiento de una petición.
+            \item Estrategias de eficacia.
+            \item Parámetros: temperatura, Top P y Top K.
+            \item \textit{Prompt} de sistema y roles del LLM.
+            \item Sesgos estadísticos y de comportamiento en las respuestas del modelo.
+            \item Técnicas de \textit{prompting}.
+        \end{temario}
+
+    \item \textbf{\textit{Tokenización}, ventana de contexto y sesiones}
+        \begin{temario}
+            \item Representación del \textit{token}.
+            \item Mecánica de partición de palabras.
+            \item Economía y procesamiento del \textit{token}.
+            \item Peticiones sin estado y costo acumulado.
+            \item Ventana de contexto.
+            \item Almacenamiento en caché de prompts.
+        \end{temario}
+
+    \item \textbf{Desarrollo y verificación de código con IA}
+        \begin{temario}
+            \item Consecuencias técnicas al omitir detalles de implementación.
+            \item Especificación efectiva de detalles de implementación.
+            \item Buenas prácticas y patrones de diseño con IA.
+            \item Diseño, cobertura y validación de tests unitarios.
+            \item Revisión de código y auditoría.
+        \end{temario}
+
+    \item \textbf{\textit{Harness} agéntico y ejecución en el sistema operativo}
+        \begin{temario}
+            \item Definición de \textit{harness}.
+            \item Interacción del LLM con la computadora y ejecución de herramientas.
+            \item Tipos de \textit{harness} y otros entornos.
+            \item Gestión de permisos del agente y aislamiento del entorno.
+            \item Protocolo de contexto del modelo (MCP).
+            \item Definición de habilidades.
+            \item Definición de disparadores.
+        \end{temario}
+
+    \item \textbf{Documentos de contexto en el sistema de archivos}
+        \begin{temario}
+            \item Funcionamiento de la memoria basada en archivos.
+            \item Estructura de un documento de contexto.
+            \item Mantenimiento de archivos de contexto.
+            \item Prevención de contaminación de la ventana de contexto.
+        \end{temario}
+
+    \item \textbf{Arquitectura agéntica y sistemas multiagente}
+        \begin{temario}
+            \item Definición de agente.
+            \item Patrón de diseño Orquestador-Subagente.
+            \item Definición y separación de roles en subagentes.
+            \item Diseño de flujos de trabajo y \textit{pipelines} de ejecución.
+            \item La ingeniería de bucles.
+        \end{temario}
+\end{temario}
+
+\infocursolayoutend
+
+\end{document}

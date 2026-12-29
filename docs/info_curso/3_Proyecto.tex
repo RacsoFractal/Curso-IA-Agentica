@@ -1,0 +1,96 @@
+\documentclass[docs/material_apoyo/material-completo]{subfiles}
+
+\input{config/preamble}
+\graphicspath{{media/logos/}{media/}}
+\setlist[enumerate,1]{label=\textbf{\arabic*.}, font=\bfseries}
+
+\begin{document}
+\newcommand{\topicname}{Proyecto final}
+
+\infocursolayout
+
+\ifSubfilesClassLoaded{%
+% --- Standalone ---
+}{%
+% --- Book ----
+\newpage
+\renewcommand{\thesubsection}{\arabic{subsection}.\hspace{-10pt}}
+\addcontentsline{toc}{section}{\topicname}
+}
+
+\large
+
+\begin{center}
+    {\Huge \topicname - Inteligencia artificial agéntica } \\[5mm]
+    \textcolor{darkgray}{\Large Facultad de Ingeniería UNAM} \\[1cm]
+\end{center}
+
+\section*{Proyecto: Banca Ñu}
+
+\subsection*{Descripción General}
+
+El proyecto final del curso consiste en el desarrollo de una aplicación que implemente la lógica interna e interfaz de usuario para un cajero automático del sistema \textbf{Banca Ñu}. Ustedes recibirán una biblioteca parcial (\texttt{cajero.h} y \texttt{cajero.c}), donde únicamente se les proporcionarán dos funciones ya implementadas: \texttt{ingresar\_saldo} y \texttt{modificar\_nip}. 
+
+Su tarea es completar las funciones faltantes de la biblioteca y construir la aplicación interactiva principal. La interfaz y el diseño conversacional son completamente libres, siempre y cuando se integren correctamente las funciones de la biblioteca y se cumplan los requerimientos técnicos descritos a continuación.
+
+\subsection*{Requerimientos Obligatorios}
+\begin{enumerate}
+    \item \textbf{Completar la biblioteca:} Deberán programar la definición de las funciones faltantes en el archivo \texttt{cajero.c}.
+    
+    \item \textbf{Gestión de memoria:} Es obligatorio el uso de memoria dinámica en el manejo de variables de tipo \texttt{CuentaBancaria}, y en el miembro \texttt{nombre\_titular} de esta estructura.
+    
+    \item \textbf{Estructuras de control:} Se deberán utilizar \textbf{absolutamente todas} las estructuras de control vistas en el curso (\texttt{if-else}, operador ternario, \texttt{switch}, \texttt{for}, \texttt{while}, \texttt{do-while}) al menos una vez, aplicadas en contextos distintos.
+    
+    \item \textbf{Arquitectura del menú principal (\texttt{main.c}):} El programa debe operar mediante un menú de usuario conversacional. El flujo completo de la aplicación debe cumplir con lo siguiente:
+    \begin{itemize}
+        \item El menú debe estar construido utilizando un \texttt{switch} anidado dentro de un ciclo \texttt{do-while}.
+        
+        \item Cada \texttt{case} del menú no debe contener la lógica suelta; debe mandar a llamar a una función que encapsule la lógica de esa opción.
+        
+        \item El programa solo debe terminar su ejecución cuando el usuario ingrese el valor especificado para la opción ``Salir''.
+    \end{itemize}
+\end{enumerate}
+
+A partir del cumplimiento estricto de estos requerimientos, tienen libertad creativa total para diseñar y expandir la aplicación.
+
+\subsection*{Ideas Opcionales (No obligatorias)}
+
+Si desean enriquecer su proyecto, pueden considerar las siguientes opciones:
+\begin{itemize}
+    \item Agregar nuevas funciones a la biblioteca \texttt{cajero.h} que estén relacionadas con acciones adicionales del cajero.
+    
+    \item Crear una nueva biblioteca propia (ej. \texttt{servicios.h}) con funciones encapsuladas que sirvan como validadores o herramientas de diseño visual.
+
+    \item Crear un \textit{banco}, como un arreglo de tipo \texttt{CuentaBancaria} que permita gestionar varias cuentas de manera organizada.
+\end{itemize}
+
+\subsection*{Validación con el driver de pruebas}
+
+Para asegurar que las funciones que desarrollen en \texttt{cajero.c} son correctas, se les incluye el archivo \texttt{driver\_validacion.c}. Se recomienda ampliamente que validen su código utilizando este archivo antes de comenzar a programar la interfaz en su \texttt{main.c}.
+
+\textbf{No} deben modificar este script.
+
+\subsection*{Compilación}
+
+Para compilar su proyecto, deberán utilizar el compilador GCC con la bandera de advertencias activada (\texttt{-Wall}) y el estándar C99, de la forma en la que se utilizó a lo largo de todo el curso.
+
+\vspace{3mm}
+\noindent \textbf{Para compilar y validar sus funciones con el driver:}
+\begin{verbatim}
+gcc -Wall -std=c99 -o main cajero.c driver_validacion.c
+\end{verbatim}
+
+\noindent \textbf{Para compilar su aplicación final:}
+\begin{verbatim}
+gcc -Wall -std=c99 -o main cajero.c main.c
+\end{verbatim}
+
+\noindent Si hacen una biblioteca propia, deberán incluirla también en la instruccón de compilación.
+
+\subsection*{Entregables}
+
+Deberán entregar un archivo \textbf{\texttt{.zip}} que contenga todos los códigos fuente (\texttt{.c} y \texttt{.h}) necesarios para que su proyecto compile correctamente, de manera similar a la estructura de archivos que se les entregó como base.
+
+\infocursolayoutend
+
+\end{document}

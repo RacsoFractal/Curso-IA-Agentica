@@ -1,0 +1,57 @@
+%\usepackage[most]{tcolorbox}
+%\usepackage{xparse}
+%\usepackage[x11names,svgnames,dvipsnames]{xcolor}
+
+\NewDocumentEnvironment{definition}{}{%
+    \begin{tcolorbox}[
+        enhanced jigsaw,
+        breakable,
+        colback=white,
+        colframe=black,
+        boxrule=0.8pt,
+        arc=6pt,
+        left=2mm,
+        right=2mm,
+        top=2mm,
+        bottom=2mm,
+        before skip=10pt,
+        after skip=10pt,
+        bottomrule at break=0pt,
+        toprule at break=0pt,
+        pad at break=0mm,
+        attach boxed title to top left={
+            xshift=4mm,
+            yshift*=-\tcboxedtitleheight/2,
+        },
+        boxed title style={
+            colback=white,
+            colframe=black,
+            boxrule=0.8pt,
+            arc=6pt,
+            left=8pt,
+            right=8pt,
+            top=3pt,
+            bottom=3pt,
+        },
+        fonttitle=\bfseries\huge\ttfamily\color{black},
+        title={Definición},
+    ]
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{2pt}
+}{%
+    \end{tcolorbox}
+}
+
+\NewDocumentEnvironment{term}{m}{%
+    \par\noindent
+    {\Large\ttfamily\bfseries #1\par}
+    \nointerlineskip
+    \vspace{2pt}
+    \noindent\rule{\linewidth}{0.4pt}
+}{%
+    \par\bigskip
+}
+
+\NewDocumentCommand{\context}{m +m}{%
+    \par\smallskip\noindent{\normalsize\textbf{#1 — } #2}
+}

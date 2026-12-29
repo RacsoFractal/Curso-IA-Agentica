@@ -1,0 +1,175 @@
+\documentclass[docs/material_apoyo/material-completo]{subfiles}
+
+\input{config/preamble}
+\graphicspath{{media/}{media/logos/}}
+\newcommand{\coursename}{Inteligencia artificial agéntica}
+\input{config/header}
+
+\begin{document}
+\newcommand{\topicnumber}{0}
+\newcommand{\topicname}{Nombre del tema}
+\newcommand{\doctitle}{\topicnumber. \topicname}
+\newcommand{\booktitle}{\thesection. \topicname}
+
+% \ifSubfilesClassLoaded{A}{B}: runs A when this file is compiled
+% standalone and B when material-completo.tex pulls it in with \subfile.
+\ifSubfilesClassLoaded{%
+% --- Standalone ---
+\pagenumbering{Roman}
+
+\vspace*{0pt plus 1fill}
+\begin{center}
+    {\Huge \doctitle } \\[5mm]
+\end{center}
+\vfill
+
+\tableofcontents
+\thispagestyle{fancy}
+\newpage
+\pagenumbering{arabic}
+\setcounter{page}{1}%
+}{%
+% --- Book ---
+\newpage
+\refstepcounter{section}%
+\addcontentsline{toc}{section}{\booktitle}
+\vspace*{0pt plus 1fill}
+\begin{center}
+  {\Huge \booktitle}\\[5mm]
+\end{center}
+\vfill
+\localtableofcontents
+\newpage
+}
+
+\lipsum[1-2]
+
+\section{Nombre del subtema}
+
+\splitpar{
+Esta es la parte izquierda de un párrafo. Aquí se pueden explicar conceptos, y hacer la redacción de una forma sencilla. Apelando a los estudiantes que no tienen un trasforndo ingenieril y, por lo tanto, no están acostumbrados a escuchar sobre TI, computación, programación, y que no tienen ningún tipo de experiencia previa.\linebreak
+
+Utilizar ejemplos sencillos, analogías infantiles, tal vez esquemas, imágenes que no entren en el entorno general, sino para la explicación simplificada.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.45\textwidth]{example-figure.jpg}
+    \caption{Una imagen dentro de una de las columnas.}
+    \label{fig:example-splitpar}
+\end{figure}
+
+Y se puede seguir escribiendo texto después con normalidad.
+
+}{
+Esta es la parte derecha. Aquí se puede detallar \textbf{el mismo contenido que hay en la parte izquierda}, pero con toda la especifidad técnica necesaria. Así, podemos hacer ambas cosas al mismo tiempo:
+
+\begin{enumerate}
+    \item Explicar los conceptos de forma sencilla.
+    \item Dar los contenidos técnicos, como debe de ser.
+\end{enumerate}
+
+Y servirá para alumnos que ya sean experimentados y ya sepan lo que hacen.
+
+También es posible vender el curso (cosa que estaba detallando en \texttt{docs/info\_curso/1\_Lineamientos.tex}), como \textit{Puedes tomar todo el curso leyendo la primera columna, y ya que más o menos le muevas, puedes volver a tomar el curso, pero leyendo la columna derecha.}
+}
+
+\splitpar{
+Pequeño texto de ejemplo, no siempre es necesario llevarlos a la par.
+}{
+Como se puede ver, se pueden poner dos párrafos seguidos, y se diferenciará uno del otro por la barra de separación que hay en medio. Así, se puede utilizar un párrafo exclusivamente por cada idea que se quiera explorar, y tener la libertad de utilizar el formato de columnas duales. También se puede ver, que el corte entre páginas funciona correctamente, y que, aunque la longitud en el texto de los párrafos izquierdo y derecho no concuerden, se alineará de forma automática y correcta como debe de ser.
+}
+
+\begin{definition}
+    \begin{term}{Concepto}
+        Dentro del entorno, puedes escribir con normalidad toda la definición del concepto que quieras. Te puedes extender tanto como quieras.
+
+        \context{Contexto}{Para aclarar más cosas.}
+        \context{Tiempo}{e.g. estamos hablando del año 19XX, donde antes ni siquiera existía el internet.}
+        \context{Advertencia}{Esta palabra solo se usa en el contexto de TI, fuera de ahí no es muy reconocido y tampoco tiene mucho impacto.}
+    \end{term}
+
+    \begin{term}{Otro concepto}
+        Puedes utilizar la misma caja para definir otro concepto, y utilizar las etiquetas vistas antes. No sé qué tan útil pueda ser, pero a lo mejor y sí es requerido. En general, por la forma en que están definidos los \textbf{entornos} es una posibilidad.
+    \end{term}
+\end{definition}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.8\textwidth]{example-figure.jpg}
+    \caption{Recomentable utilizar la etiqueta ht, en lugar de H para que \LaTeX{} sí posicione bien el doc como debe de ser, y utilizar referencias a las label.}
+    \label{fig:example}
+\end{figure}
+
+\begin{warning}
+    Tomar este curso implica demasiado sexo.
+\end{warning}
+
+\begin{curiosity}
+    Una curiosidad es algo curioso.
+\end{curiosity}
+
+\begin{note}
+    Este curso está patrocinado por la programación competitiva.
+\end{note}
+
+\begin{historicNote}
+    Comparto cumpleaños con China. :D
+\end{historicNote}
+
+\begin{important}
+    Las mujeres hacen daño.
+\end{important}
+
+\lstinputlisting[
+  caption={Ejemplo de código.},
+  label=lst:example-1
+]{code/ejemplo-estilos-listing.c}
+
+\begin{lstlisting}[
+    caption={Otro código de prueba, esta vez puesto desde el editor de texto.},
+    label=lst:example-2
+]
+// Definición del prototipo y definición de la función
+float!1!@ multiplicar(float x, float y);
+float multiplicar(float x, float y) {
+    float res;
+    res =!2!@ x * y;
+    return res; !3!@
+}
+\end{lstlisting}
+
+Como se puede ver en los códigos \ref{lst:example-1} y \ref{lst:example-2}, se puede ver la definición de variables en~\mark{5}, y el uso de estructuras de iteración en ~\mark{1}.
+
+\splitpar{
+
+}{
+Este es un ejemplo donde se puede utilizar código en línea, así, será fácil explicar cosas como:
+
+La función \code{printf} es especial, porque esté definida dentro de la cabecera (biblioteca) \code{stdio}, y permite imprimir cosas por medio de la \textbf{salida estándar} que para nosotros será el teclado. ¿Y qué pasa si es una línea completa muy larga?\linebreak \code{float multiplicar(float x,float y){ [...] }} No va a poder romperse, así que habría que romperla a mano, o moverla a un párrafo aparte cuando sea necesario.
+}
+
+\newpage
+
+\lipsum[1]\cite{cppreference,cprimerplus,dennisritchie}
+
+Ahora estoy citando a Dennis Ritchie en cierta página.\cite[p. 25]{dennisritchie} 
+
+Ahora cito a Ritchie en un intervalo de páginas.\cite[pp. 25--30]{dennisritchie}
+
+Una sección de Ritchie.\cite[sec. 3.2]{dennisritchie}
+
+Capítulo y página de Ritchie.\cite[cap.~3, p.~45]{dennisritchie} 
+
+\ifSubfilesClassLoaded{%
+% --- Standalone ---
+\stepcounter{section}
+\renewcommand{\refname}{\topicnumber.\arabic{section} \quad Referencias}
+\addcontentsline{toc}{section}{\protect\numberline{\thesection}Referencias}
+\nocite{*}
+\bibliographystyle{IEEEtran}
+\bibliography{bibliography/main}
+}{%
+% --- Book ---
+}
+
+\end{document}
