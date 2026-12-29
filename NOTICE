@@ -1,0 +1,47 @@
+NOTICE
+======
+
+Material didáctico original
+--------------------------
+
+El material didáctico original de Oscar Cabrera Rojas se distribuye bajo
+Creative Commons Atribución-NoComercial-CompartirIgual 4.0 Internacional
+(CC BY-NC-SA 4.0); véase LICENSE. La imagen media/example-figure.jpg es
+material didáctico original de Oscar Cabrera Rojas y está cubierta por
+esa licencia. No es un recurso de terceros.
+
+Configuración LaTeX
+-------------------
+
+Los archivos de configuración LaTeX de config/ escritos por Oscar
+Cabrera Rojas se distribuyen bajo la licencia MIT; véase config/LICENSE.
+Esa licencia no se extiende al material didáctico ni a los recursos de
+terceros que la configuración referencia.
+
+Logotipos institucionales de terceros
+------------------------------------
+
+Los siguientes archivos quedan excluidos tanto de LICENSE (CC BY-NC-SA
+4.0) como de config/LICENSE (MIT):
+
+- media/logos/fi_byn.jpeg
+- media/logos/fi_color.png
+- media/logos/ing_compu.png
+- media/logos/unam_azul.png
+- media/logos/unam_byn.png
+- media/logos/unam_dorado.png
+
+Su presencia en el repositorio o en un PDF del curso no otorga permisos
+de uso de esos logotipos. Quien reutilice o redistribuya material que los
+contenga debe obtener por separado los derechos o autorizaciones que
+correspondan.
+
+Dependencias externas
+---------------------
+
+La compilación usa herramientas, paquetes, clases, fuentes y estilos
+bibliográficos de una distribución TeX. Estos componentes son
+dependencias externas, no se redistribuyen en el repositorio y conservan
+sus propias licencias, incluida la LaTeX Project Public License (LPPL)
+cuando corresponda. Consulta la documentación de cada componente y
+obtén por separado los derechos que requiera cualquier uso de terceros.

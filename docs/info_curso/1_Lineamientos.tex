@@ -1,0 +1,188 @@
+\documentclass[docs/material_apoyo/material-completo]{subfiles}
+
+\input{config/preamble}
+\graphicspath{{media/logos/}{media/}}
+\setlist[enumerate,1]{label=\textbf{\arabic*.}, font=\bfseries}
+\renewcommand{\thesection}{\arabic{section}.\hspace{-10pt}}
+
+\begin{document}
+\newcommand{\topicname}{Lineamientos}
+
+\infocursolayout
+
+\ifSubfilesClassLoaded{%
+% --- Standalone ---
+}{%
+% --- Book ----
+\newpage
+\renewcommand{\thesubsection}{\arabic{subsection}.\hspace{-10pt}}
+\addcontentsline{toc}{section}{\topicname}
+}
+
+\large
+
+\begin{center}
+    {\Huge \topicname{} - Inteligencia artificial agéntica } \\[5mm]
+    \textcolor{darkgray}{\Large Facultad de Ingeniería UNAM} \\[1cm]
+\end{center}
+
+\ifSubfilesClassLoaded{%
+% --- Standalone ---
+\section{Objetivo}
+}{%
+% --- Book ---
+\refstepcounter{subsection}%
+\section*{\thesubsection. \quad Objetivo}
+}
+
+El presente curso tiene como objetivo [...].
+
+Al terminar el curso, el alumno podrá [...].
+
+\ifSubfilesClassLoaded{%
+% --- Standalone ---
+\section{Temario}
+}{%
+% --- Book ---
+\refstepcounter{subsection}%
+\section*{\thesubsection. \quad Temario}
+}
+
+El curso se divide en tres módulos. El \textbf{primero} es el de \textbf{introducción a la programación}, conformado por los temas 1 y 2, en el que se presentará al alumno el panorama general de las tecnologías de desarrollo en el sector tecnológico y su papel dentro de la computación; dando también el espacio necesario para justificar la decisión de utilizar lenguaje C como punto de partida, el contexto en el que está envuelto y cómo preparar el espacio necesario para empezar a programar.
+
+El \textbf{segundo} módulo es el correspondiente a \textbf{programación en C básica}, con los temas 3, 4, 5 y 6. Donde se conocerán los elementos mínimos de un programa en lenguaje C, conceptos que están presentes en todos los lenguajes como variables, tipos de datos y estructuras de control. Al terminar el módulo, el alumno se familiarizará también con la escritura de código fuente para crear programas sencillos, dominando los aspectos básicos del lenguaje.
+
+Finalmente, el \textbf{tercer} módulo \textbf{características del lenguaje C}, compuesto por los temas 7, 8, 9 y 10, ahonda en particularidades del lenguaje, lo que hacen a C, ser C. En específico, la manipulación fina de bajo nivel que maneja mediante los apuntadores y el control de memoria dinámica. Con ésto, será más claro el papel del lenguaje C en su contexto histórico, y en sus áreas de aplicación contemporáneas. Al terminar este módulo, el alumno será capaz de hacer uso correcto del lenguaje con capacidades competentes, para lo cuál se complementa con técnicas recurrentes como la creación de bibliotecas propias, flujo de trabajo en proyectos grandes, uso de archivos y buenas prácticas de programación.
+
+\begin{enumerate}
+    \item Introducción a la programación
+    \item Preparando el entorno de desarrollo en C
+    \item Sintaxis básica
+    \item Estructuras de control
+    \item Arreglos
+    \item Funciones
+    \item Apuntadores
+    \item Tipos de datos abstractos
+    \item Memoria dinámica
+    \item Complementos útiles al lenguaje
+\end{enumerate}
+
+\ifSubfilesClassLoaded{%
+% --- Standalone ---
+    \section{Metodología}
+}{%
+% --- Book ---
+\refstepcounter{subsection}%
+\section*{\thesubsection. \quad Metodología}
+}
+
+El curso será impartido a lo largo de 5 días con 4 horas diarias, para un total de \textbf{20 horas} síncronas híbridas, además de trabajo en casa.
+
+En ese tiempo se espera cumplir el \textbf{objetivo} del curso definido anteriormente y cubrir los contenidos del \textbf{temario} presentado antes en este documento. Para ello, se seguirá la siguiente \textbf{dinámica} en las clases.
+
+El curso está construido sobre la idea de que la mejor forma de programar es con la práctica. Programar desde el inicio y entender la teoría con su evidencia explícita permite ver los resultados del código por la propia mano del estudiante y entenderlo mejor. Como resultado de esto, a lo largo de las sesiones síncronas el enfoque estará en programar junto al estudiante, explicando conceptos y resolviendo dudas en vivo. De forma inevitable, los programas tendrán un enfoque \textbf{iterativo incremental}, es decir, que cada programa utilizará los conceptos y elementos vistos hasta el momento, más los que se quieran introducir para la lección/ejercicio actual.\\
+
+Los conocimientos teóricos, explicaciones y definiciones explícitas se acompañarán a lo largo del curso con una serie de \textit{documentos de apoyo}, brindados para que el alumno pueda consultarlos de forma recurrente y en cualquier momento del curso. Ya sea antes, durante, o después de que se revise dicho contenido en las sesiones síncronas.
+
+Dichos documentos tienen ciertos formatos con los que convendría el alumno esté familiarizado.
+
+Uno de los más importantes es el doble párrafo. El doble párrafo divide el ancho de la página en dos, con una línea vertical divisoria en medio, existe para hablar sobre un \textbf{mismo concepto} de diferentes formas. Para el estudiante completamente inexperto, se ofrece una explicación sumamente didáctica, sin tecnicismo alguno en el lado izquierdo del párrafo, mientras que en el lado derecho se permite explicar con jerga más rigurosa; si alguien tiene, en general, una mayor compresión de lo que se está viendo, se verá satisfecho al leer el párrafo de la derecha. Es posible seguir el curso leyendo los párrafos de la izquierda hasta que entienda los \textbf{conceptos}, y entonces \textbf{repasar} de nuevo el curso leyendo los párrafos derechos.
+
+\splitpar{
+Esto es un doble párrafo, el discurso de ambos lados ronda el mismo concepto y contexto, pero de formas diferentes.\\
+
+El lado izquierdo es más amigable para el estudiante principiante, ofrece analogías, redacción y ejemplos sencillos y poco contexto sobre el sector ingenieril, de computación y tecnología.\\
+
+A veces, el párrafo izquierdo puede presentarse como consecuencia de lo dicho en el derecho.
+}{
+El lado derecho del párrafo contiene terminología clara, y definición rigurosa de los conceptos. El estudiante que se sienta cómodo siguiendo el curso completo podrá conocer todos los detalles, nombres, y usos reales de lo visto. Así, podrá tener el conocimento formal.
+}
+
+También existen cajas con cápsulas relevantes y de diferentes contextos. Ofrecen información que es deseable el estudiante conozca, pero que no es indispensable para el objetivo del curso. Ya sean convenciones, adecuaciones del lenguaje español, buenas prácticas, consejos, información de contexto, y cosas del estilo. Cada una de las cajas que pueden llegar a aparecer explica su propósito a continuación:
+
+\begin{warning}
+    Precauciones que debe tomar el estudiante con el propósito de evitar warnings o errores de compilación, lógica o ejecución. Por el otro lado, tener cuidado de entender un concepto de cierta forma, bajo cierto contexto o con una mejor o peor práctica.
+\end{warning}
+
+\begin{curiosity}
+    Curiosidades que pueden no estar completamente relacionadas a los objetivos del curso, pero que puede resultar conveniente o positivo que el estudiante las conozca.
+\end{curiosity}
+
+\begin{note}
+    Cápsula de propósito más general, muy apegada al objetivo del curso, de referencia a tener en cuenta para lo dicho y visto hasta el momento con lo que se trata de abordar en el momento actual.
+\end{note}
+
+\begin{historicNote}
+    Anécdotas que ayudan al estudiante a contextualizarse, las cosas se aprenden cuando se comprenden. Explicar porqué las cosas son como son, cómo llegaron a lo que estamos viendo, o datos de cultura general. Tiene como propósito que el estudiante desarrolle dominio y confianza.
+\end{historicNote}
+
+\begin{important}
+    Nota que no solamente tiene un valor informativo, sino una consecuencia real que no es inherentemente negativa. Para tener en activa consideración al momento de pensar lo que se esté abordando en el momento.
+\end{important}
+
+Existe una caja más con un formato distinto, usada explícitamente para encapsular la \textbf{definición} de \textbf{conceptos}. Dichas definiciones se desarrollan en la explicación general de diversas maneras, sin embargo, existen conceptos clave y fundamentales que es imperativo el estudiante ubique, conozca y entienda de la forma más clara posible, para lo cual se enfatiza de la siguiente manera:
+
+\begin{definition}
+    \begin{term}{Concepto}
+        Definición clara y concisa del concepto explorado.
+G
+        \context{Contexto}{Para aclarar o recordar cosas relevantes a la definición.}
+    \end{term}
+\end{definition}
+
+Finalmente y como es de esperarse, serán abundantes los ejemplos de código fuente en lenguaje C, y el uso de \textbf{sintaxis} estricta dentro del desarrollo de los contenidos. Palabras reservadas dentro del lenguaje C, tales como \code{printf}, \code{int} o \code{return} tendrán el estilo mostrado (monoespaciado, color azul, fondo azul, circuladas con borde visible) para diferenciarse de la redacción general del documento. Así, cada vez que el estudiante encuentre este estilo podrá tener la certeza de que está leyendo sintaxis válida que puede copiar y replicar tal cual en sus propios ejercicios de programación.
+
+Cuando se requiera estudiar código fuente explícito, se presentará con el siguiente formato:
+
+\begin{lstlisting}[
+    style=c,
+    caption={Encabezado del código mostrado.},
+    label=lst:example-lineamientos
+]
+#include<stdio.h> !1!@
+int main() {
+    printf("¡Hola, mundo del C!");
+    return 0; !2!@
+}
+\end{lstlisting}
+
+De manera similar a lo mencionado antes, cuando el estudiante encuentre el formato anterior (Código \ref{lst:example-lineamientos}) puede confiar en que estará viendo sintaxis, en principio, válida y correcta del lenguaje C con la única excepción de los \textbf{marcadores}. Los marcadores como \lstmark{1} y \lstmark{2} son, como su nombre lo indica, marcas llamativas que pueden aparecer en cualquier parte del código y que sirven para enfatizar partes de él. Como se mencionó al inicio de la \textbf{metodología}, es imposible aislar el contenido nuevo de lo ya visto hasta el momento, y también es importante que el estudiante no pierda el foco sobre lo que debe estudiar en cada ejemplo y ejercicio. Por ello, esta guía de atención que el estudiante debe tener contextualizará los elementos específicos que se quieran explicar.
+
+\ifSubfilesClassLoaded{%
+% --- Standalone ---
+    \section{Canales de comunicación}
+}{%
+% --- Book ---
+\refstepcounter{subsection}%
+\section*{\thesubsection. \quad Canales de comunicación}
+}
+
+\begin{itemize}
+    \item \textbf{Zoom Meetings} como herramienta para las sesiones síncronas del curso.
+    \item \textbf{Google Classroom} para la publicación de todos los materiales descritos, y de los entregables.
+    \item \textbf{Correo electrónico} para situaciones extraordinarias o que necesiten de conversación uno a uno alumno - instructor.
+\end{itemize}
+
+\ifSubfilesClassLoaded{%
+% --- Standalone ---
+    \section{Evaluación}
+}{%
+% --- Book ---
+\refstepcounter{subsection}%
+\section*{\thesubsection. \quad Evaluación}
+}
+
+Al finalizar el curso, los alumnos inscritos podrán ser acreedores al \textbf{certificado de acreditación del curso} siempre y cuando obtengan una calificación \textbf{mínima} de \textbf{8.0} en la evaluación del curso, a especificar conforme a los siguientes rubros:
+
+\begin{itemize}[label=$\bullet$, leftmargin=*]
+    \item Asistencia \ponderation{10\%}
+    \item Actividades en clase \ponderation{30\%}
+    \item Tareas \ponderation{30\%}
+    \item Proyecto final \ponderation{30\%}
+\end{itemize}
+
+Al finalizar el curso, los alumnos deberán contestar la encuesta de satisfacción.
+
+\infocursolayoutend
+
+\end{document}

@@ -1,0 +1,181 @@
+% ifndef
+\makeatletter
+\ifx\config@preamble@loaded\@undefined
+\gdef\config@preamble@loaded{}
+
+\usepackage[hidelinks]{hyperref}   % Permite poner hipervínculos
+\usepackage{url}    % Formatea texto de url correctamente
+\usepackage{comment}    % Comentar bloques de líneas mediante begin-end
+\usepackage{graphicx}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{csquotes}       % Paquete para comillas tipográficas
+\usepackage{float}
+\usepackage[most]{tcolorbox}
+\usepackage{amsmath}
+\usepackage{geometry}
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage{adjustbox}  % Para utilizar adjustbox en tablas y evitar overflow por datos. Para mdframed rounded.
+\usepackage{multicol}
+\usepackage{caption}
+\usepackage{emptypage}
+\usepackage[x11names,svgnames,dvipsnames]{xcolor} % https://mirror.math.princeton.edu/pub/CTAN/macros/latex/contrib/xcolor/xcolor.pdf
+\usepackage{listings}   %   Incluir código fuente formateado
+\usepackage[framemethod=TikZ]{mdframed}
+\usepackage{changepage}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{xparse}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{lipsum}
+\usepackage{tocloft}
+\usepackage{epigraph}
+\usepackage{paracol}
+\usepackage{fontawesome5} % https://mirrors.ibiblio.org/CTAN/fonts/fontawesome5/doc/fontawesome5.pdf
+\usepackage{tikz}
+\usepackage[spanish,es-noshorthands]{babel}   % top of config/preamble.tex
+\usepackage{etoc} % \localtableofcontents
+
+\renewcommand{\contentsname}{Contenidos}
+\renewcommand{\figurename}{Imagen}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\lstlistingname}{Código}
+\renewcommand{\thesection}{\topicnumber.\arabic{section}}
+\renewcommand{\cftsecfont}{\normalfont}
+\renewcommand{\cftsecpagefont}{\normalfont}
+%\renewcommand{\cftsecdotsep}{10}
+\addtolength{\cftbeforesecskip}{-6pt}
+\setlength{\cftsecnumwidth}{3em}
+\SetLipsumLanguage{spanish}
+
+\geometry{
+    includehead,
+    nomarginpar,
+    headheight = 3.3cm,
+    top = 0.5cm,
+    left = 2cm,
+    right = 2cm,
+    bottom = 1.5cm,
+    footskip = 0.6cm
+}
+\hypersetup{
+    colorlinks = true,              % Habilita los enlaces con color
+    linkcolor = black,              % Enlaces internos (índice)
+%    filecolor = black,              % Enlaces a archivos
+    urlcolor = SteelBlue4,          % Enlaces web
+    citecolor = red     % Citas
+}
+
+\input{config/colors}
+\input{config/splitpar}
+\input{config/definition-frame}
+\input{config/callout-boxes}
+\input{config/code-circled-numbers}
+\input{config/listing}
+\lstset{ style = c }
+
+\newcommand{\ponderation}[1]{%
+  \dotfill\makebox[3em][r]{#1}%
+}
+
+\definecolor{codeFg}{HTML}{1818f7}
+\definecolor{codeBg}{HTML}{e8e8fe}
+\NewDocumentCommand{\code}{m}{%
+    \tcbox[%
+        on line,
+        colback=codeBg,
+        colframe=codeFg,
+        coltext=codeFg,
+        boxrule=0.4pt,
+        arc=3pt,
+        left=3pt,
+        right=3pt,
+        top=3pt,
+        bottom=3pt,
+        boxsep=0pt,
+        nobeforeafter,
+        fontupper=\ttfamily,
+    ]{#1}%
+}
+
+% --- Estilo de página 'info_curso' (hoja membretada de la información del curso)
+% Un estilo de fancyhdr sólo gobierna encabezado/pie; los márgenes los gobierna
+% geometry. Así que el "estilo info_curso" son dos piezas que siempre van juntas:
+%   \fancypagestyle{info_curso}  ->  encabezado/pie de la hoja membretada
+%   \infocursolayout / \infocursolayoutend  ->  cambia los márgenes y selecciona
+%     el estilo, dentro de un grupo para que al terminar vuelvan solos la
+%     geometría y los encabezados del documento que lo llama.
+\fancypagestyle{info_curso}{%
+    \fancyhf{}%
+    \fancyhead[L]{\includegraphics[height=2.8cm,keepaspectratio]{fi_color.png}}%
+    \fancyhead[C]{\Large Facultad de Ingeniería \\[5mm] \textbf{Departamento de Computación} \\ Cursos Intersemestrales \vfill}%
+    \fancyhead[R]{\vspace{8mm}\includegraphics[width=2.7cm,keepaspectratio]{ing_compu.png}}%
+    \renewcommand{\headrulewidth}{1pt}%
+    \fancyfoot[C]{\thepage}%
+}
+\newcommand{\infocursolayout}{%
+    \begingroup
+    \newgeometry{
+        includehead,
+        nomarginpar,
+        headheight = 3.3cm,
+        top = 1cm,
+        left = 3cm,
+        right = 3cm,
+        bottom = 3cm,
+        footskip = 30pt
+    }%
+    % fancyhdr congela \headwidth en el primer estilo que se ejecuta (aquí, en
+    % el libro, ya quedó con el \textwidth del texto); hay que recargarlo para
+    % que encabezado, regla y pie midan el ancho de la región y no el anterior.
+    \setlength{\headwidth}{\textwidth}%
+    \pagestyle{info_curso}%
+}
+\newcommand{\infocursolayoutend}{%
+    % Este \clearpage ya manda la última página de la región: quien llame a
+    % este comando no necesita agregar el suyo antes.
+    \clearpage
+    \restoregeometry
+    \endgroup
+    % geometry sincroniza \@colht/\@colroom/\vsize con \textheight sólo de forma
+    % local: el \endgroup de arriba las revierte y queda el valor global del
+    % último \outputpage (el de la región), con lo que la página siguiente se
+    % compondría con la geometría vieja (alto de columna y pie de página
+    % desalineados); \headwidth, congelado por fancyhdr en el primer estilo, se
+    % rehace igual. Todo se rehace aquí, fuera del grupo, y en global porque
+    % \subfile envuelve cada documento en su propio grupo.
+    \global\@colht=\textheight
+    \global\@colroom=\textheight
+    \global\vsize=\textheight
+    \global\headwidth=\textwidth
+}
+
+\newlist{temario}{enumerate}{4}
+\newcommand{\temarionum}[1]{%
+  \ifnum#1>1
+    \temarionum{\numexpr#1-1\relax}.%
+  \fi
+  \arabic{temario\romannumeral#1}%
+}
+\setlist[temario,1]{%
+  label=\textbf{\temarionum{1}.},
+  font=\bfseries
+}
+\setlist[temario,2]{%
+  label=\temarionum{2},
+  widest=99
+}
+\setlist[temario,3]{%
+  label=\temarionum{3},
+  widest=99
+}
+\setlist[temario,4]{%
+  label=\temarionum{4},
+  widest=99
+}
+
+% end ifndef
+\fi
+\makeatother

@@ -1,0 +1,92 @@
+%\usepackage{listings}
+%\usepackage[x11names,svgnames,dvipsnames]{xcolor}
+
+\lstdefinestyle{c}{
+%   Languages and styles
+    language = C,
+%   Figure out the appearance
+    basicstyle    = \ttfamily\upshape\small\color{code@fg},
+    commentstyle  = \itshape\color{code@comment},
+    stringstyle   = \color{code@string},
+    keywordstyle  = \bfseries\color{code@keyword},
+    directivestyle = \color{code@directive},
+%   Getting all characters right
+    inputencoding    = utf8,
+    extendedchars    = true,
+    tabsize          = 4,
+    showtabs         = false,
+    showspaces       = false,
+    showstringspaces = false,
+%   Line numbers
+    numbers         = left,
+    numberstyle     = \normalsize\ttfamily\upshape\color{code@linenum},
+    numbersep       = 8pt,
+    numberblanklines = true,
+%   Captions
+    captionpos = b,
+%   Margins and line shape
+    linewidth      = \columnwidth,
+    xleftmargin    = 0.15\columnwidth,
+    xrightmargin   = 0.15\columnwidth,
+    breaklines     = true,
+    breakatwhitespace = false,
+%   Frames
+    frame      = single,
+    frameround = tttt,
+    framesep   = 3pt,
+    framerule  = 0.4pt,
+    rulecolor  = \color{code@rule},
+%   Background
+    backgroundcolor = \color{code@bg},
+%   Column alignment
+    keepspaces = true,
+    lineskip   = 0.5em,
+%   Keywords
+    keywords = {
+        int, long, short, char, float, double,
+        void, bool, unsigned, signed,
+        if, else, for, while, do,
+        return, break, continue,
+        struct, typedef, enum, union,
+        sizeof, const, static, extern,
+        NULL, true, false,
+        main
+    },
+%   Accented characters
+    literate=%
+        {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1
+        {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1 {Ñ}{{\~N}}1
+        {à}{{\`a}}1 {è}{{\`e}}1 {ì}{{\`i}}1 {ò}{{\`o}}1 {ù}{{\`u}}1
+        {À}{{\`A}}1 {È}{{\`E}}1 {Ì}{{\`I}}1 {Ò}{{\`O}}1 {Ù}{{\`U}}1
+        {¿}{{\textquestiondown}}1 {¡}{{\textexclamdown}}1
+        {—}{{---}}1
+        {–}{{--}}1
+        {…}{{\ldots}}1
+        {′}{{'}}1
+        {′}{{'}}1
+        {″}{{"}}1
+        {″}{{"}}1
+,
+%   Highlight markers !0! ... !50! -> circled numbers
+    moredelim = **[is][\protect\lstmark{0}]{!0!}{@},
+    moredelim = **[is][\protect\lstmark{1}]{!1!}{@},
+    moredelim = **[is][\protect\lstmark{2}]{!2!}{@},
+    moredelim = **[is][\protect\lstmark{3}]{!3!}{@},
+    moredelim = **[is][\protect\lstmark{4}]{!4!}{@},
+    moredelim = **[is][\protect\lstmark{5}]{!5!}{@},
+    moredelim = **[is][\protect\lstmark{6}]{!6!}{@},
+    moredelim = **[is][\protect\lstmark{7}]{!7!}{@},
+    moredelim = **[is][\protect\lstmark{8}]{!8!}{@},
+    moredelim = **[is][\protect\lstmark{9}]{!9!}{@},
+    moredelim = **[is][\protect\lstmark{10}]{!10!}{@},
+    moredelim = **[is][\protect\lstmark{11}]{!11!}{@},
+    moredelim = **[is][\protect\lstmark{12}]{!12!}{@},
+    moredelim = **[is][\protect\lstmark{13}]{!13!}{@},
+    moredelim = **[is][\protect\lstmark{14}]{!14!}{@},
+    moredelim = **[is][\protect\lstmark{15}]{!15!}{@},
+    moredelim = **[is][\protect\lstmark{16}]{!16!}{@},
+    moredelim = **[is][\protect\lstmark{17}]{!17!}{@},
+    moredelim = **[is][\protect\lstmark{18}]{!18!}{@},
+    moredelim = **[is][\protect\lstmark{19}]{!19!}{@},
+    moredelim = **[is][\protect\lstmark{20}]{!20!}{@},
+}

@@ -1,0 +1,156 @@
+% ==============================================================================
+% material-completo.tex — Libro del curso
+%
+% Integra en un solo documento el material de apoyo y la información del curso
+% mediante el paquete `subfiles`. Los documentos incluidos siguen compilándose en
+% solitario exactamente igual que antes: al integrarlos aquí, subfiles omite su
+% preámbulo y sus bloques de formato (están marcados con \ifSubfilesClassLoaded),
+% de modo que en este archivo sólo entra su contenido. El formato del libro
+% (portada, índice, bibliografía final) vive sólo en este archivo; su encabezado
+% está pendiente (por ahora queda el estilo de página por omisión).
+%
+% Compilar desde la raíz del repositorio (como todo documento del proyecto):
+%   make docs/material_apoyo/material-completo.tex
+% ==============================================================================
+\documentclass{article}
+
+\input{config/preamble}
+\graphicspath{{media/logos/}{media/}{media/01_fundamentos_de_ia/}{media/02_impacto_riesgo_y_etica/}{media/03_ingenieria_del_prompt/}{media/04_tokenizacion/}{media/05_desarrollo_y_verificacion/}{media/06_harness/}{media/07_documentos_de_contexto/}{media/08_arquitectura_agentica/}}
+\usepackage{subfiles}
+
+\begin{document}
+
+\newcommand{\coursename}{Inteligencia artificial agéntica}
+
+\pagestyle{fancy}
+\fancyhead{}\fancyfoot{}
+\fancyhead[L]{\includegraphics[height=2.8cm,keepaspectratio]{fi_color.png}}
+\fancyhead[C]{\Large Facultad de Ingeniería \\ Departamento de Computación \\[3mm] \coursename \\ \textbf{\leftmark}}
+\fancyhead[R]{\vspace{8mm}\includegraphics[width=2.5cm,keepaspectratio]{ing_compu.png}}
+\renewcommand{\headrulewidth}{1pt}
+\fancyfoot[C]{\thepage}
+
+% Marca de encabezado: cada capítulo escribe su título con
+% \addcontentsline{toc}{section}{\booktitle}.
+\makeatletter
+\let\addcontentsline@book\addcontentsline
+\renewcommand{\addcontentsline}[3]{%
+    \addcontentsline@book{#1}{#2}{#3}%
+    \def\book@level{#2}%
+    \def\book@section{section}%
+    \ifx\book@level\book@section\markboth{#3}{}\fi}
+\makeatother
+
+% Arregla encabezado en primer página de toc
+\tocloftpagestyle{fancy}
+% Anular \MakeUppercase del encabezado para \tableofcontents y thebibliography
+\makeatletter
+\let\@mkboth@book\@mkboth
+\renewcommand{\@mkboth}[2]{%
+    \begingroup\let\MakeUppercase\@firstofone
+    \@mkboth@book{#1}{#2}%
+    \endgroup}
+\makeatother
+
+% Desfase de niveles (antes del índice y de los capítulos: en el índice sólo
+% importa el tocdepth de abajo, que controla hasta qué nivel se imprimen las
+% entradas — el título "Índice" lo compone tocloft con su propio formato, no
+% con \section, así que no le afecta el desfase).
+\renewcommand{\thesection}{\arabic{section}}   % el n.º de sección = n.º de tema
+\makeatletter
+\renewcommand{\section}{\@startsection{subsection}{2}{\z@}%
+    {-3.5ex \@plus -1ex \@minus -.2ex}%
+    {2.3ex \@plus .2ex}%
+    {\normalfont\Large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsubsection}{3}{\z@}%
+    {-3.25ex\@plus -1ex \@minus -.2ex}%
+    {1.5ex \@plus .2ex}%
+    {\normalfont\large\bfseries}}
+\renewcommand{\subsubsection}{\@startsection{paragraph}{4}{\z@}%
+    {-3.25ex\@plus -1ex \@minus -.2ex}%
+    {1.5ex \@plus .2ex}%
+    {\normalfont\normalsize\bfseries}}
+\makeatother
+\setcounter{secnumdepth}{4}
+\setcounter{tocdepth}{4}
+
+\pagenumbering{roman}
+\spanishlcroman
+
+% La portada no necesita ancla de página (nadie enlaza a ella), y titlepage
+% reinicia el contador de página al entrar y al salir
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+  \thispagestyle{empty}
+  \newgeometry{left = 1cm, right = 1cm, top = 1cm, bottom = 2cm}
+  \noindent
+  \begin{minipage}[c]{3.5cm}
+    \includegraphics[width=3.5cm]{unam_byn.png}
+  \end{minipage}\hfill
+  \begin{minipage}[c][3.5cm][c]{\dimexpr\textwidth-7cm\relax}
+    \centering\Large
+    {\textbf{Universidad Nacional Autónoma de México}\\[0.2em] 
+    \textbf{Facultad de Ingeniería}}\\[0.2em]
+    \textbf{Departamento de Computación}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{3.5cm}
+    \raggedleft
+    \includegraphics[width=3.5cm]{fi_color.png}
+  \end{minipage}\par
+  \centering\huge
+  \vspace{4.5cm}
+  Cursos Intersemestrales\\
+  Semestre 2027-1\\[1.6cm]
+  \textbf{Inteligencia artificial agéntica}\\[0.6em]
+  Material completo del curso
+  \par
+  \vfill
+  \noindent\footnotesize Ciudad Universitaria CDMX a \hfill \today
+\end{titlepage}
+\restoregeometry
+
+\newpage
+% Reanclar páginas a partir de aquí (la portada ya se envió en el \newpage
+% \end{titlepage} de arriba). Quita warning.
+\hypersetup{pageanchor=true}
+\tableofcontents
+\newpage
+
+\subfile{docs/info_curso/0_Temario}
+
+\subfile{docs/info_curso/1_Lineamientos}
+
+\subfile{docs/info_curso/2_Bibliografia}
+
+\subfile{docs/info_curso/3_Proyecto}
+
+\setcounter{page}{1}%
+\pagenumbering{arabic}
+
+\subfile{docs/material_apoyo/00_Template}
+
+% \subfile{docs/material_apoyo/01_fundamentos_de_ia}
+
+% \subfile{docs/material_apoyo/02_impacto_riesgo_y_etica}
+
+% \subfile{docs/material_apoyo/03_ingenieria_del_prompt}
+
+% \subfile{docs/material_apoyo/04_tokenizacion}
+
+% \subfile{docs/material_apoyo/05_desarrollo_y_verificacion}
+
+% \subfile{docs/material_apoyo/06_harness}
+
+% \subfile{docs/material_apoyo/07_documentos_de_contexto}
+
+% \subfile{docs/material_apoyo/08_arquitectura_agentica}
+
+\newpage
+\phantomsection
+\addcontentsline{toc}{section}{Referencias}
+\renewcommand{\refname}{Referencias}
+\nocite{*}
+\bibliographystyle{IEEEtran}
+%\bibliography{bibliography/main,bibliography/01_fundamentos_de_ia,bibliography/02_impacto_riesgo_y_etica,bibliography/03_ingenieria_del_prompt,bibliography/04_tokenizacion,bibliography/05_desarrollo_y_verificacion,bibliography/06_harness,bibliography/07_documentos_de_contexto,bibliography/08_arquitectura_agentica}
+\bibliography{bibliography/main}
+\end{document}

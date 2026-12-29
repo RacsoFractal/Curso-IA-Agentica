@@ -1,0 +1,84 @@
+%\usepackage[most]{tcolorbox}
+%\usepackage{xcolor}
+
+%\definecolor{codeFg}{HTML}{1818f7}
+%\definecolor{codeBg}{HTML}{e8e8fe}
+
+% =============================================================
+% Inline-rounded code that breaks mid-paragraph.
+%
+% Splits the argument on spaces into groups of \code@N words
+% and wraps each group in its own rounded tcbox. TeX is free to
+% break at the spaces between the boxes, so the snippet wraps
+% naturally in justified paragraphs.
+% =============================================================
+
+\makeatletter
+
+% Self-referential sentinel (safe for delimited-argument parsing)
+\def\code@end{\code@end}
+
+% The actual inline box
+\newtcbox{\code@box}{%
+  on line,%
+  colback=codeBg,%
+  colframe=codeFg,%
+  boxrule=0.5pt,%
+  arc=3pt,%
+  boxsep=0pt,%
+  left=4pt,%
+  right=4pt,%
+  top=2pt,%
+  bottom=2pt,%
+  fontupper=\ttfamily\color{codeFg},%
+  nobeforeafter,%
+  tcbox raise base%
+}
+
+% --- State ---
+\newcount\code@N        % words per chunk (tune this)
+\code@N=4
+\newcount\code@i        % words accumulated in current chunk
+\def\code@buf{}         % current chunk text
+
+% --- Public command ---
+\newcommand{\code}[1]{%
+  \begingroup
+  \code@i=0
+  \def\code@buf{}%
+  % extra \code@end guarantees #2 is never empty in the recursion
+  \code@loop#1 \code@end\code@end
+  \code@flush           % flush trailing partial chunk
+  \endgroup
+}
+
+% --- Recursive word scanner ---
+\def\code@loop#1 #2\code@end{%
+  \ifx\code@end#2\code@end
+    % no more words: do nothing, the outer \code will flush
+  \else
+    \advance\code@i\@ne
+    \ifx\code@buf\@empty
+      \def\code@buf{#1}%
+    \else
+      \g@addto@macro\code@buf{ #1}%
+    \fi
+    \ifnum\code@i=\code@N
+      \code@flush
+    \fi
+    \code@loop#2\code@end
+  \fi
+}
+
+% --- Emit current chunk as a tcbox + breakable space ---
+\def\code@flush{%
+  \ifx\code@buf\@empty
+  \else
+    \code@box{\code@buf}%
+    \space
+  \fi
+  \def\code@buf{}%
+  \code@i=0
+}
+
+\makeatother

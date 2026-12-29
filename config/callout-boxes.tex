@@ -1,0 +1,60 @@
+%\usepackage[most]{tcolorbox}
+%\usepackage[x11names,svgnames,dvipsnames]{xcolor}
+%\usepackage{fontawesome5}
+
+\tcbset{
+    callout/.style n args={4}{
+        enhanced jigsaw,
+        breakable,
+        colback=#2,
+        colframe=#1,
+        coltext=black,
+        boxrule=0pt,
+        leftrule=3pt,
+        bottomrule=3pt, % <-- Comment this
+        arc=7pt, % <-- Change this to 0pt
+        left=6pt,
+        right=4mm,
+        top=3mm,
+        bottom=3mm,
+        before skip=10pt,
+        after skip=10pt,
+        bottomrule at break=0pt,
+        toprule at break=0pt,
+        pad at break=0mm,
+        title={\Large\textcolor{#1}{#3 \, \textbf{#4}}},
+        attach title to upper,
+        after title={\par\medskip},
+        detach title=false,
+    }
+}
+
+\NewDocumentEnvironment{warning}{}{%
+    \tcolorbox[callout={warningRed}{warningRedBg}{\faExclamationCircle}{Advertencia}]
+}{%
+    \endtcolorbox
+}
+
+\NewDocumentEnvironment{curiosity}{}{%
+    \tcolorbox[callout={curiosityGreen}{curiosityGreenBg}{\faInfoCircle}{¿Sabías que...?}]
+}{%
+    \endtcolorbox
+}
+
+\NewDocumentEnvironment{note}{}{%
+    \tcolorbox[callout={noteBlue}{noteBlueBg}{\faClipboard[regular]}{Nota}]
+}{%
+    \endtcolorbox
+}
+
+\NewDocumentEnvironment{historicNote}{}{%
+    \tcolorbox[callout={historicNoteYellow}{historicNoteYellowBg}{\faScroll}{Dato histórico}]
+}{%
+    \endtcolorbox
+}
+
+\NewDocumentEnvironment{important}{}{%
+    \tcolorbox[callout={importantPurple}{importantPurpleBg}{\faComment*[regular]}{Importante}]
+}{%
+    \endtcolorbox
+}
